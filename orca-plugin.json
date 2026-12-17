@@ -1,0 +1,42 @@
+{
+  "manifestVersion": 2,
+  "execution": "sandboxed-ui",
+  "id": "release-downloads",
+  "publisher": "sabre-coder",
+  "name": "Release Downloads",
+  "version": "1.0.0",
+  "description": "Check GitHub release downloads offline. Compare two snapshots, subtract test requests and copy a Markdown report.",
+  "author": {
+    "name": "sabre-coder"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/sabre-coder/release-downloads",
+  "homepage": "https://sabre-coder.github.io/buck/",
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "pluginApi": 1,
+  "contributes": {
+    "panels": [
+      {
+        "id": "downloads",
+        "title": "Release Downloads",
+        "icon": "bar-chart-3",
+        "entry": "panel.html",
+        "ui": "html",
+        "whenHidden": "keep"
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "cover.png",
+    "alt": "A GitHub release with five requests, two known tests and one unexplained request for each of three files."
+  },
+  "screenshots": [
+    {
+      "path": "comparison.png",
+      "alt": "The change between two observations. A single later request for the checksum file."
+    }
+  ]
+}

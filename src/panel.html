@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Release Downloads</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="name">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="var(--button)"/>
+        <path d="M9 22v-6m7 6V8m7 14V12" stroke="var(--on)" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <h1>Release downloads</h1>
+    </div>
+    <div class="controls"><button id="demo">Example</button><button id="start" class="primary">Check a release</button></div>
+  </header>
+  <noscript>The local panel needs JavaScript.</noscript>
+  <section id="entry" hidden aria-labelledby="input-heading">
+    <div class="line">
+      <h2 id="input-heading">Paste release details</h2>
+      <button class="link" id="clear">Clear fields</button>
+    </div>
+    <p class="help">Use public GitHub data only. Leave out tokens and private details. No requests leave this panel.</p>
+    <details id="how">
+      <summary>Where do I find the JSON?</summary>
+      <label for="repo">Public release URL or owner/repository</label>
+      <input id="repo" spellcheck="false" autocomplete="off" maxlength="600" placeholder="owner/repository">
+      <button id="resolve">Show API address</button>
+      <p class="error" id="lookup" role="alert"></p>
+      <div id="address" hidden>
+        <label for="api">Copy this address to your browser</label>
+        <textarea id="api" rows="3" readonly spellcheck="false"></textarea>
+        <p class="help">Copy the JSON response into Latest. A repository alone selects the latest published release.</p>
+      </div>
+    </details>
+    <label for="latest">Latest · GitHub release JSON or saved snapshot</label>
+    <textarea id="latest" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="limit"></textarea>
+    <label for="prior">Earlier · optional saved snapshot</label>
+    <textarea id="prior" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="limit"></textarea>
+    <p class="help" id="limit">Up to 1 MiB each and 100 files. A raw response gets the time of import. GitHub’s counts can lag.</p>
+    <p class="error" id="parse" role="alert"></p>
+    <div class="controls"><button class="primary" id="load">Review downloads</button><button id="cancel">Go back</button></div>
+  </section>
+  <section id="view" aria-labelledby="release">
+    <div class="top">
+      <div>
+        <p class="kicker" id="status"></p>
+        <h2 id="release" tabindex="-1"></h2>
+        <p class="help mono" id="when"></p>
+      </div>
+      <button id="forget" class="link" hidden>Clear my release</button>
+      <div class="controls toggle" role="group" aria-label="Example time range" id="range">
+        <button id="all" aria-pressed="true">Lifetime</button><button id="diff" aria-pressed="false">Change</button>
+      </div>
+    </div>
+    <div class="metrics">
+      <div><span>Requests</span><strong id="requests">–</strong></div>
+      <div class="test"><span>Known tests</span><strong id="tests">–</strong></div>
+      <div class="left"><span>Unexplained</span><strong id="left">–</strong></div>
+    </div>
+    <div class="split">
+      <div>
+        <div class="line"><h3>Uploaded files</h3><span class="mono" id="files"></span></div>
+        <p class="help" id="count-hint"></p>
+        <div class="heads" aria-hidden="true"><span>File</span><span>Requests</span><span>Tests</span><span>Left</span></div>
+        <div id="rows"></div>
+        <p id="issue" class="error" role="alert"></p>
+        <p class="help caveat">Counts include repeats and possible automation. They cannot identify users, installations or sales.</p>
+      </div>
+      <div>
+        <section class="scenario" aria-labelledby="what">
+          <div class="line"><h3 id="what">What if every file was fetched?</h3></div>
+          <p id="finding"></p>
+          <div id="adjust" hidden>
+            <div class="line"><label for="sets">Assumed complete sets</label><input inputmode="numeric" id="sets" autocomplete="off" maxlength="16" aria-describedby="range-note"></div>
+            <p class="help" id="range-note"></p>
+          </div>
+          <p class="error" id="model-error" role="alert"></p>
+          <p id="scenario-result" role="status"></p>
+        </section>
+        <section class="export" aria-labelledby="output-label">
+          <div class="line">
+            <h3 id="output-label">Copy results</h3>
+            <button class="link" id="select">Select all</button>
+          </div>
+          <div class="controls toggle" role="group" aria-label="Output format">
+            <button id="markdown" aria-pressed="true">Markdown</button><button id="json" aria-pressed="false">Snapshot JSON</button>
+          </div>
+          <textarea id="output" rows="5" readonly spellcheck="false" aria-label="Markdown report"></textarea>
+          <p class="help" id="tip"></p>
+          <button id="again">Compare with a later check</button>
+        </section>
+      </div>
+    </div>
+  </section>
+  <footer>Offline · No saved history. Copy results before leaving the panel.</footer>
+</main>
+<script>@@SCRIPT@@</script>
+</body>
+</html>
